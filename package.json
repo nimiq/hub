@@ -2,6 +2,9 @@
     "name": "@nimiq/hub",
     "version": "1.0.0",
     "private": true,
+    "engines": {
+        "node": "^20.19.0 || ^22.13.0 || ^24.0.0 || ^25.0.0"
+    },
     "scripts": {
         "serve": "yarn i18n:extract && vue-cli-service serve",
         "build": "yarn i18n:extract && vue-cli-service build",
