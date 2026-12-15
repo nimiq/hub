@@ -22,6 +22,10 @@
       ],
       "config": [
         "src/config/config.local.ts"
+      ],
+      // Also for the files in ./client, which otherwise use the version of core installed there.
+      "@nimiq/core": [
+        "node_modules/@nimiq/core"
       ]
     }
   },

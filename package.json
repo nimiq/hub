@@ -20,11 +20,11 @@
     },
     "dependencies": {
         "@nimiq/browser-warning": "^1.1.1",
-        "@nimiq/core": "^2.21.0",
+        "@nimiq/core": "file:./vendor/nimiq-core-2.24.0-bridge.362277dc.tgz",
         "@nimiq/electrum-client": "https://github.com/nimiq/electrum-client#build",
         "@nimiq/fastspot-api": "^1.10.2",
         "@nimiq/iqons": "^1.5.2",
-        "@nimiq/keyguard-client": "^1.12.0",
+        "@nimiq/keyguard-client": "file:./vendor/nimiq-keyguard-client-1.13.0-bridge.db30cf21.tgz",
         "@nimiq/ledger-api": "^4.0.1",
         "@nimiq/oasis-api": "^1.1.1",
         "@nimiq/rpc": "^0.4.1",
@@ -67,5 +67,8 @@
         "webpack-i18n-tools": "https://github.com/nimiq/webpack-i18n-tools#master",
         "webpack-subresource-integrity": "^1.5.2",
         "write-file-webpack-plugin": "^4.5.1"
+    },
+    "resolutions": {
+        "@nimiq/core": "file:./vendor/nimiq-core-2.24.0-bridge.362277dc.tgz"
     }
 }
