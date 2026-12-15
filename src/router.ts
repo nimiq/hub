@@ -14,6 +14,11 @@ const SignStaking         = () => import(/*webpackChunkName: "sign-staking"*/ '.
 const SignStakingSuccess  = () => import(/*webpackChunkName: "sign-staking"*/
     './views/SignStakingSuccess.vue');
 
+const SignBridgeLock               = () => import(/*webpackChunkName: "sign-bridge"*/ './views/SignBridgeLock.vue');
+const SignBridgeRelease            = () => import(/*webpackChunkName: "sign-bridge"*/ './views/SignBridgeRelease.vue');
+const SignBridgeTransactionSuccess = () => import(/*webpackChunkName: "sign-bridge"*/
+    './views/SignBridgeTransactionSuccess.vue');
+
 const CashlinkCreate          = () => import(/*webpackChunkName: "cashlink" */ './views/CashlinkCreate.vue');
 const CashlinkManage          = () => import(/*webpackChunkName: "cashlink" */ './views/CashlinkManage.vue');
 
@@ -138,6 +143,10 @@ export function keyguardResponseRouter(
             resolve = `${RequestType.SIGN_MULTISIG_TRANSACTION}-success`; break;
         case KeyguardCommand.SIGN_STAKING:
             resolve = `${originalRequestType}-success`; break;
+        case KeyguardCommand.SIGN_BRIDGE_LOCK:
+            resolve = `${RequestType.SIGN_BRIDGE_LOCK}-success`; break;
+        case KeyguardCommand.SIGN_BRIDGE_RELEASE:
+            resolve = `${RequestType.SIGN_BRIDGE_RELEASE}-success`; break;
         case KeyguardCommand.EXPORT:
             resolve = `${RequestType.EXPORT}-success`; break;
         case KeyguardCommand.CHANGE_PASSWORD:
@@ -219,6 +228,36 @@ export default new Router({
             path: `/${RequestType.SIGN_STAKING}/ledger`,
             component: SignTransactionLedger,
             name: `${RequestType.SIGN_STAKING}-ledger`,
+        },
+        {
+            path: `/${RequestType.SIGN_BRIDGE_LOCK}`,
+            component: SignBridgeLock,
+            name: RequestType.SIGN_BRIDGE_LOCK,
+        },
+        {
+            path: `/${RequestType.SIGN_BRIDGE_LOCK}/success`,
+            component: SignBridgeTransactionSuccess,
+            name: `${RequestType.SIGN_BRIDGE_LOCK}-success`,
+        },
+        {
+            path: `/${RequestType.SIGN_BRIDGE_LOCK}/ledger`,
+            component: ErrorHandlerUnsupportedLedger,
+            name: `${RequestType.SIGN_BRIDGE_LOCK}-ledger`,
+        },
+        {
+            path: `/${RequestType.SIGN_BRIDGE_RELEASE}`,
+            component: SignBridgeRelease,
+            name: RequestType.SIGN_BRIDGE_RELEASE,
+        },
+        {
+            path: `/${RequestType.SIGN_BRIDGE_RELEASE}/success`,
+            component: SignBridgeTransactionSuccess,
+            name: `${RequestType.SIGN_BRIDGE_RELEASE}-success`,
+        },
+        {
+            path: `/${RequestType.SIGN_BRIDGE_RELEASE}/ledger`,
+            component: ErrorHandlerUnsupportedLedger,
+            name: `${RequestType.SIGN_BRIDGE_RELEASE}-ledger`,
         },
         {
             path: `/cashlink/create`,

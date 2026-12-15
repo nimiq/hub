@@ -20,6 +20,8 @@ import type {
     SignMessageRequest,
     SignTransactionRequest,
     SignStakingRequest,
+    SignBridgeLockRequest,
+    SignBridgeReleaseRequest,
     SimpleRequest,
     NimiqCheckoutRequest,
     MultiCurrencyCheckoutRequest,
@@ -43,6 +45,8 @@ import type {
     ParsedSignMessageRequest,
     ParsedSignTransactionRequest,
     ParsedSignStakingRequest,
+    ParsedSignBridgeLockRequest,
+    ParsedSignBridgeReleaseRequest,
     ParsedSimpleRequest,
     ParsedSignBtcTransactionRequest,
     ParsedSignPolygonTransactionRequest,
@@ -68,6 +72,12 @@ import {
     parseSignMultisigTransactionRequest,
     rawSignMultisigTransactionRequest,
 } from './MultisigRequestParsing';
+import {
+    parseSignBridgeLockRequest,
+    rawSignBridgeLockRequest,
+    parseSignBridgeReleaseRequest,
+    rawSignBridgeReleaseRequest,
+} from './BridgeRequestParsing';
 import { SwapAsset } from '@nimiq/fastspot-api';
 import RpcApi from './RpcApi';
 
@@ -750,6 +760,10 @@ export class RequestParser {
                 return parseCreateMultisigCommitmentsRequest(request as CreateMultisigCommitmentsRequest);
             case RequestType.SIGN_MULTISIG_TRANSACTION:
                 return parseSignMultisigTransactionRequest(request as SignMultisigTransactionRequest);
+            case RequestType.SIGN_BRIDGE_LOCK:
+                return parseSignBridgeLockRequest(request as SignBridgeLockRequest);
+            case RequestType.SIGN_BRIDGE_RELEASE:
+                return parseSignBridgeReleaseRequest(request as SignBridgeReleaseRequest);
             case RequestType.CONNECT_ACCOUNT:
                 const connectAccountRequest = request as ConnectAccountRequest;
                 if (typeof connectAccountRequest.challenge !== 'string') {
@@ -808,6 +822,10 @@ export class RequestParser {
                     transaction: signStakingRequest.transactions
                         .map((plainTransaction) => Nimiq.Transaction.fromPlain(plainTransaction).serialize()),
                 } as SignStakingRequest;
+            case RequestType.SIGN_BRIDGE_LOCK:
+                return rawSignBridgeLockRequest(request as ParsedSignBridgeLockRequest);
+            case RequestType.SIGN_BRIDGE_RELEASE:
+                return rawSignBridgeReleaseRequest(request as ParsedSignBridgeReleaseRequest);
             case RequestType.CREATE_CASHLINK:
                 const createCashlinkRequest = request as ParsedCreateCashlinkRequest;
                 // Note that there is no need to export autoTruncateMessage as the message already got truncated

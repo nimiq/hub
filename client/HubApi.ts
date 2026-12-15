@@ -48,6 +48,8 @@ import {
     SignMultisigTransactionRequest,
     PartialSignature,
     SignStakingRequest,
+    SignBridgeLockRequest,
+    SignBridgeReleaseRequest,
     ConnectAccountRequest,
     ConnectedAccount,
 } from './PublicRequestTypes';
@@ -182,6 +184,20 @@ export default class HubApi<
         requestBehavior: RequestBehavior<B> = this._defaultBehavior as any,
     ): Promise<B extends BehaviorType.REDIRECT ? void : SignedTransaction[]> {
         return this._request(requestBehavior, RequestType.SIGN_STAKING, [request]);
+    }
+
+    public signBridgeLock<B extends BehaviorType = DB>(
+        request: Promise<SignBridgeLockRequest> | SignBridgeLockRequest,
+        requestBehavior: RequestBehavior<B> = this._defaultBehavior as any,
+    ): Promise<B extends BehaviorType.REDIRECT ? void : SignedTransaction> {
+        return this._request(requestBehavior, RequestType.SIGN_BRIDGE_LOCK, [request]);
+    }
+
+    public signBridgeRelease<B extends BehaviorType = DB>(
+        request: Promise<SignBridgeReleaseRequest> | SignBridgeReleaseRequest,
+        requestBehavior: RequestBehavior<B> = this._defaultBehavior as any,
+    ): Promise<B extends BehaviorType.REDIRECT ? void : SignedTransaction> {
+        return this._request(requestBehavior, RequestType.SIGN_BRIDGE_RELEASE, [request]);
     }
 
     public signMessage<B extends BehaviorType = DB>(

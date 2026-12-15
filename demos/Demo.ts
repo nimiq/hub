@@ -57,6 +57,17 @@ function setMultisigSession(session: MultisigSession) {
     sessionStorage.setItem(MULTISIG_SESSION_KEY, JSON.stringify(session));
 }
 
+// The bridge of the Keyguard's local config. It's not deployed, so the signed transactions are not valid on any network.
+const DEMO_BRIDGE = {
+    bridge: 'NQ14 9A8H KP90 QAB9 C0U3 FE4D 7B61 YRDL S6DA',
+    evmChainId: 80002,
+    evmBridge: '0xb2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2',
+};
+const DEMO_BURN_MERKLE_PROOF = '0305010805636b8179c1f023b1af823cb4b0dc93b63611d5fa9c7fd0938d'
+    + 'fddee5f9b653d036ff4999d6f6c4f94957aec7bb420556c4bb9ace769eca720f8a58f7de679a592b8d6add21f55d3c06'
+    + 'ade19d3f889127fe1e5d3433c069dee51a21e080b335fe45655a8ffc4ab08b0fb41ba71c7e0eddeabf026cf44dadbda3'
+    + '2148cd71383f7ae460d942f611c03084907913a6fb82aee81fcadf08ebaa307a3f7af1ff2fd115';
+
 class Demo {
     public static run() {
         const keyguardOrigin = location.origin === 'https://hub.v2.nimiq-testnet.com'
@@ -257,6 +268,60 @@ class Demo {
                 } else {
                     document.querySelector('#result')!.textContent = 'Staking TX signed';
                 }
+            } catch (e) {
+                console.error(e);
+                document.querySelector('#result')!.textContent = `Error: ${e.message || e}`;
+            }
+        });
+
+        document.querySelector('button#sign-bridge-lock')!.addEventListener('click', async () => {
+            const { sender, value, fee, validityStartHeight } = generateSignTransactionRequest();
+            try {
+                const result = await demo.client.signBridgeLock({
+                    appName: 'Hub Demos',
+                    ...DEMO_BRIDGE,
+                    sender,
+                    evmRecipient: '0x8ba1f109551bD432803012645Ac136ddd64DBA72',
+                    nonce: 1,
+                    value,
+                    fee,
+                    validityStartHeight,
+                }, demo._defaultBehavior);
+                if (demo.isRedirectResult(result)) return;
+                console.log('Result', result);
+                document.querySelector('#result')!.textContent = `Bridge lock signed: ${result.serializedTx}`;
+            } catch (e) {
+                console.error(e);
+                document.querySelector('#result')!.textContent = `Error: ${e.message || e}`;
+            }
+        });
+
+        document.querySelector('button#sign-bridge-release')!.addEventListener('click', async () => {
+            const { sender: recipient, value, fee, validityStartHeight } = generateSignTransactionRequest();
+            try {
+                const Nimiq = await window.loadAlbatross();
+                const toUint256 = (int: number) => int.toString(16).padStart(64, '0');
+                const burnRecord = Nimiq.BufferUtils.fromHex([
+                    DEMO_BRIDGE.evmBridge.substring(2),
+                    Nimiq.Address.fromString(recipient).toHex(),
+                    toUint256(1), // nonce
+                    toUint256(value + fee!),
+                    toUint256(DEMO_BRIDGE.evmChainId),
+                    Nimiq.Address.fromString(DEMO_BRIDGE.bridge).toHex(),
+                ].join(''));
+                const result = await demo.client.signBridgeRelease({
+                    appName: 'Hub Demos',
+                    bridge: DEMO_BRIDGE.bridge,
+                    recipient,
+                    burnRecord,
+                    merkleProof: Nimiq.BufferUtils.fromHex(DEMO_BURN_MERKLE_PROOF),
+                    oracleStateIndex: 8,
+                    fee,
+                    validityStartHeight,
+                }, demo._defaultBehavior);
+                if (demo.isRedirectResult(result)) return;
+                console.log('Result', result);
+                document.querySelector('#result')!.textContent = `Bridge release signed: ${result.serializedTx}`;
             } catch (e) {
                 console.error(e);
                 document.querySelector('#result')!.textContent = `Error: ${e.message || e}`;

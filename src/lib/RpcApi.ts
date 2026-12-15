@@ -13,6 +13,8 @@ import {
     ParsedCreateMultisigCommitmentsRequest,
     ParsedSignMultisigTransactionRequest,
     ParsedSignStakingRequest,
+    ParsedSignBridgeLockRequest,
+    ParsedSignBridgeReleaseRequest,
 } from './RequestTypes';
 import { RequestParser } from './RequestParser';
 import { Currency, RequestType, RpcRequest, RpcResult } from '../../client/PublicRequestTypes';
@@ -76,6 +78,8 @@ export default class RpcApi {
         RequestType.CHECKOUT,
         RequestType.SIGN_TRANSACTION,
         RequestType.SIGN_STAKING,
+        RequestType.SIGN_BRIDGE_LOCK,
+        RequestType.SIGN_BRIDGE_RELEASE,
         RequestType.SIGN_MESSAGE,
         RequestType.CHOOSE_ADDRESS,
         RequestType.CREATE_CASHLINK,
@@ -118,6 +122,8 @@ export default class RpcApi {
             RequestType.CREATE_MULTISIG_COMMITMENTS,
             RequestType.SIGN_MULTISIG_TRANSACTION,
             RequestType.SIGN_STAKING,
+            RequestType.SIGN_BRIDGE_LOCK,
+            RequestType.SIGN_BRIDGE_RELEASE,
             RequestType.CREATE_CASHLINK,
             RequestType.MANAGE_CASHLINK,
             RequestType.CHECKOUT,
@@ -146,6 +152,8 @@ export default class RpcApi {
             KeyguardCommand.CREATE_MULTISIG_COMMITMENTS,
             KeyguardCommand.SIGN_MULTISIG_TRANSACTION,
             KeyguardCommand.SIGN_STAKING,
+            KeyguardCommand.SIGN_BRIDGE_LOCK,
+            KeyguardCommand.SIGN_BRIDGE_RELEASE,
             KeyguardCommand.CREATE,
             KeyguardCommand.IMPORT,
             KeyguardCommand.EXPORT,
@@ -384,6 +392,15 @@ export default class RpcApi {
                     ? finalTransaction.sender
                     : finalTransaction.recipient;
                 account = this._store.getters.findWalletByAddress(address, true);
+            } else if (requestType === RequestType.SIGN_BRIDGE_LOCK) {
+                accountRequired = true;
+                const { sender } = request as ParsedSignBridgeLockRequest;
+                account = this._store.getters.findWalletByAddress(sender.toUserFriendlyAddress(), true);
+            } else if (requestType === RequestType.SIGN_BRIDGE_RELEASE) {
+                accountRequired = true;
+                // The recipient has to sign the release, which contracts can't.
+                const { recipient } = request as ParsedSignBridgeReleaseRequest;
+                account = this._store.getters.findWalletByAddress(recipient.toUserFriendlyAddress(), false);
             } else if (requestType === RequestType.SIGN_MESSAGE) {
                 accountRequired = false; // Sign message allows user to select an account
                 const address = (request as ParsedSignMessageRequest).signer;

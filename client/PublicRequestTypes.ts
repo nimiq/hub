@@ -19,6 +19,8 @@ export enum RequestType {
     CREATE_MULTISIG_COMMITMENTS = 'create-multisig-commitments',
     SIGN_MULTISIG_TRANSACTION = 'sign-multisig-transaction',
     SIGN_STAKING = 'sign-staking',
+    SIGN_BRIDGE_LOCK = 'sign-bridge-lock',
+    SIGN_BRIDGE_RELEASE = 'sign-bridge-release',
     ONBOARD = 'onboard',
     SIGNUP = 'signup',
     LOGIN = 'login',
@@ -180,6 +182,41 @@ export interface SignStakingRequest extends BasicRequest {
     validatorImageUrl?: string;
     fromValidatorImageUrl?: string;
     amount?: number;
+}
+
+/**
+ * Lock NIM in a bridge contract, to mint them as wrapped NIM on an EVM chain. The signed transaction is returned to the
+ * caller, which has to send it.
+ *
+ * The bridge can only mint a lock which has the next nonce of the evmRecipient. NIM locked with a wrong nonce can be
+ * lost, and neither the Hub nor the Keyguard can check it.
+ */
+export interface SignBridgeLockRequest extends BasicRequest {
+    sender: string; // Userfriendly address of the user, or of a vesting contract they own
+    bridge: string; // Userfriendly address of the bridge contract, which must be known to the Keyguard
+    evmChainId: number;
+    evmBridge: string; // Address of the bridge contract on the EVM chain
+    evmRecipient: string; // The address to mint the wrapped NIM for, which is also the only one that can mint them
+    nonce: number; // The next mint nonce of the evmRecipient
+    value: number; // Luna
+    fee?: number; // Luna
+    validityStartHeight: number;
+}
+
+/**
+ * Release NIM from a bridge contract, against the proof that the wrapped NIM were burned on an EVM chain. The signed
+ * transaction is returned to the caller, which has to send it.
+ *
+ * The released value is the burned amount minus the fee.
+ */
+export interface SignBridgeReleaseRequest extends BasicRequest {
+    bridge: string; // Userfriendly address of the bridge contract, which must be known to the Keyguard
+    recipient: string; // Userfriendly address of the user which the NIM were burned for
+    burnRecord: Uint8Array; // The EVM bridge contract's address followed by the data of the burn, 156 bytes
+    merkleProof: Uint8Array; // Serialized AnyMerkleProof of the burn
+    oracleStateIndex: number; // Index of the oracle state which the merkleProof is for
+    fee?: number; // Luna, deducted from the burned amount
+    validityStartHeight: number;
 }
 
 export interface NimiqCheckoutRequest extends BasicRequest {
@@ -844,6 +881,8 @@ export type RpcRequest = SignTransactionRequest
                        | CreateMultisigCommitmentsRequest
                        | SignMultisigTransactionRequest
                        | SignStakingRequest
+                       | SignBridgeLockRequest
+                       | SignBridgeReleaseRequest
                        | CreateCashlinkRequest
                        | ManageCashlinkRequest
                        | CheckoutRequest
@@ -893,6 +932,7 @@ export type ResultByRequestType<T> =
     T extends RequestType.CREATE_MULTISIG_COMMITMENTS ? MultisigCommitments :
     T extends RequestType.SIGN_MULTISIG_TRANSACTION ? PartialSignature :
     T extends RequestType.SIGN_STAKING ? SignedTransaction[] :
+    T extends RequestType.SIGN_BRIDGE_LOCK | RequestType.SIGN_BRIDGE_RELEASE ? SignedTransaction :
     T extends RequestType.CHECKOUT ? SignedTransaction | SimpleResult :
     T extends RequestType.SIGN_MESSAGE ? SignedMessage :
     T extends RequestType.LOGOUT | RequestType.CHANGE_PASSWORD ? SimpleResult :

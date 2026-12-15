@@ -135,6 +135,28 @@ export interface ParsedSignStakingRequest extends ParsedBasicRequest {
     amount?: number;
 }
 
+export interface ParsedSignBridgeLockRequest extends ParsedBasicRequest {
+    sender: Nimiq.Address;
+    bridge: Nimiq.Address;
+    evmChainId: number;
+    evmBridge: string;
+    evmRecipient: string;
+    nonce: number;
+    value: number;
+    fee: number;
+    validityStartHeight: number;
+}
+
+export interface ParsedSignBridgeReleaseRequest extends ParsedBasicRequest {
+    bridge: Nimiq.Address;
+    recipient: Nimiq.Address;
+    burnRecord: Uint8Array;
+    merkleProof: Uint8Array;
+    oracleStateIndex: number;
+    fee: number;
+    validityStartHeight: number;
+}
+
 export type ParsedProtocolSpecificsForCurrency<C extends Currency> =
     C extends Currency.NIM ? ParsedNimiqSpecifics
     : C extends Currency.BTC ? ParsedBitcoinSpecifics
@@ -413,6 +435,8 @@ export type ParsedRpcRequest = ParsedSignTransactionRequest
                              | ParsedCreateMultisigCommitmentsRequest
                              | ParsedSignMultisigTransactionRequest
                              | ParsedSignStakingRequest
+                             | ParsedSignBridgeLockRequest
+                             | ParsedSignBridgeReleaseRequest
                              | ParsedCreateCashlinkRequest
                              | ParsedManageCashlinkRequest
                              | ParsedCheckoutRequest
