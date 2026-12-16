@@ -6,23 +6,20 @@ import { POLYGON_NETWORK_TEST } from '../lib/polygon/PolygonConstants';
 // On this branch, the testnet config is for the public devnet of the NIM bridge, which runs the albatross-next-devnet
 // branch of core-rs-albatross. Only NIM is enabled, as in the Wallet.
 export default {
-    keyguardEndpoint: 'https://keyguard.bridge.nimiq-testnet.com',
+    keyguardEndpoint: 'https://keyguard.bridge.nimiq-devnet.com',
     ledgerApiNimiqVersion: 'albatross' as LedgerApiNimiqVersion.ALBATROSS,
     network: NETWORK_TEST,
     nimiqNetworkId: 6,
     // See https://github.com/nimiq/core-rs-albatross/blob/albatross-next-devnet/genesis/src/genesis/dev-albatross.toml
     genesisDate: new Date('2026-12-15T22:04:43Z'),
     seedNodes: [
-        '/dns4/seed1.bridge.nimiq-testnet.com/tcp/8443/wss',
-        '/dns4/seed2.bridge.nimiq-testnet.com/tcp/8443/wss',
-        '/dns4/seed3.bridge.nimiq-testnet.com/tcp/8443/wss',
-        '/dns4/seed4.bridge.nimiq-testnet.com/tcp/8443/wss',
+        '/dns4/seed1.bridge.nimiq-devnet.com/tcp/8443/wss',
     ],
     privilegedOrigins: [
-        'https://wallet.bridge.nimiq-testnet.com',
-        'https://hub.bridge.nimiq-testnet.com', // For testing with the deployed demos.html page
+        'https://wallet.bridge.nimiq-devnet.com',
+        'https://hub.bridge.nimiq-devnet.com', // For testing with the deployed demos.html page
     ],
-    redirectTarget: 'https://wallet.bridge.nimiq-testnet.com',
+    redirectTarget: 'https://wallet.bridge.nimiq-devnet.com',
     reportToSentry: false,
     checkoutWithoutNimOrigins: [
         'https://checkout-service-staging-0.web.app',
