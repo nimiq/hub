@@ -1857,9 +1857,9 @@
   resolved "https://registry.yarnpkg.com/@nimiq/core-web/-/core-web-1.6.4.tgz#2ab36ab6f7d4062c3d534e6da831c2ccaae959de"
   integrity sha512-D0jVukuL+zsUXicS4cCZEPlBzlzBe0D1sNWecEhaSjTR1iMa9f+fA9l08wlQtRVw96Z6yHRgQokWVnO1GcWI7Q==
 
-"@nimiq/core@^2.2.2", "@nimiq/core@^2.24.0", "@nimiq/core@file:./vendor/nimiq-core-2.24.0-bridge.362277dc.tgz":
-  version "2.24.0-bridge.362277dc"
-  resolved "file:./vendor/nimiq-core-2.24.0-bridge.362277dc.tgz#c5e6eed0d9886cff92da4b8d12e4722211b7e96e"
+"@nimiq/core@^2.2.2", "@nimiq/core@^2.24.0", "@nimiq/core@file:./vendor/nimiq-core-2.25.0-bridge.8469d7cb.tgz":
+  version "2.25.0"
+  resolved "file:./vendor/nimiq-core-2.25.0-bridge.8469d7cb.tgz#6aa5651121543f9b1fb7669fe8896412320f3c7f"
   dependencies:
     comlink "^4.4.1"
     vite-plugin-wasm "^3.5.0"
