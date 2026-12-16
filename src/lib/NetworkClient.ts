@@ -1,5 +1,6 @@
 import Config from 'config';
 import { NETWORK_TEST, NETWORK_MAIN, NETWORK_DEV, ERROR_INVALID_NETWORK } from './Constants';
+import { getNimiqNetwork } from './NimiqNetwork';
 
 export class NetworkClient {
     private static _instance?: NetworkClient;
@@ -15,7 +16,7 @@ export class NetworkClient {
     public async init() {
         const initPromise = this._clientPromise || (this._clientPromise = new Promise(async (resolve) => {
             const clientConfig = new Nimiq.ClientConfiguration();
-            clientConfig.network(this.networkToAlbatross(Config.network));
+            clientConfig.network(this.networkToAlbatross(getNimiqNetwork()));
             clientConfig.seedNodes(Config.seedNodes);
             clientConfig.syncMode('pico');
             clientConfig.logLevel('debug');

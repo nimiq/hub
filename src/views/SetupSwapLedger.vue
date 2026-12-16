@@ -369,6 +369,7 @@ import Config from 'config';
 import { SignedBtcTransaction } from '../../client/PublicRequestTypes';
 import { WalletInfo } from '../lib/WalletInfo';
 import { ERROR_CANCELED } from '../lib/Constants';
+import { getNimiqNetwork } from '../lib/NimiqNetwork';
 import { BTC_NETWORK_TEST } from '../lib/bitcoin/BitcoinConstants';
 import { getElectrumClient } from '../lib/bitcoin/ElectrumClient';
 import { satoshisToCoins } from '../lib/bitcoin/BitcoinUtils';
@@ -628,14 +629,14 @@ export default class SetupSwapLedger extends Mixins(SetupSwap, SetupSwapSuccess)
             nimiqSwapTransactionInfo = {
                 value: BigInt(swapSetupInfo.fund.value),
                 fee: BigInt(swapSetupInfo.fund.fee),
-                network: Config.network as LedgerApiNetwork,
+                network: getNimiqNetwork() as LedgerApiNetwork,
                 ...nimiqSwapProxy.getHtlcCreationInfo(htlcInfo.fund.htlcData),
             };
             // funding tx from Ledger to proxy address
             nimiqProxyTransactionInfo = {
                 sender: this.nimiqLedgerAddressInfo.address,
                 value: BigInt(swapSetupInfo.fund.value),
-                network: Config.network as LedgerApiNetwork,
+                network: getNimiqNetwork() as LedgerApiNetwork,
                 ...nimiqSwapProxy.getFundingInfo(),
             };
         } else if (this.request.redeem.type === SwapAsset.NIM
@@ -651,7 +652,7 @@ export default class SetupSwapLedger extends Mixins(SetupSwap, SetupSwapSuccess)
                 value: BigInt(swapSetupInfo.redeem.value),
                 fee: BigInt(swapSetupInfo.redeem.fee),
                 validityStartHeight: swapSetupInfo.redeem.validityStartHeight,
-                network: Config.network as LedgerApiNetwork,
+                network: getNimiqNetwork() as LedgerApiNetwork,
             };
         }
 

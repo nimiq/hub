@@ -3,33 +3,32 @@ import { NETWORK_TEST } from '../lib/Constants';
 import { BTC_NETWORK_TEST, NATIVE_SEGWIT } from '../lib/bitcoin/BitcoinConstants';
 import { POLYGON_NETWORK_TEST } from '../lib/polygon/PolygonConstants';
 
+// On this branch, the testnet config is for the public devnet of the NIM bridge, which runs the albatross-next-devnet
+// branch of core-rs-albatross. Only NIM is enabled, as in the Wallet.
 export default {
-    keyguardEndpoint: 'https://keyguard.nimiq-testnet.com',
+    keyguardEndpoint: 'https://keyguard.bridge.nimiq-testnet.com',
     ledgerApiNimiqVersion: 'albatross' as LedgerApiNimiqVersion.ALBATROSS,
     network: NETWORK_TEST,
-    nimiqNetworkId: 5,
-    // See https://github.com/nimiq/core-rs-albatross/blob/albatross/genesis/src/genesis/test-albatross.toml
-    genesisDate: new Date('2026-06-10T05:00:00Z'),
+    nimiqNetworkId: 6,
+    // See https://github.com/nimiq/core-rs-albatross/blob/albatross-next-devnet/genesis/src/genesis/dev-albatross.toml
+    genesisDate: new Date('2026-12-15T22:04:43Z'),
     seedNodes: [
-        '/dns4/seed1.pos.nimiq-testnet.com/tcp/8443/wss',
-        '/dns4/seed2.pos.nimiq-testnet.com/tcp/8443/wss',
-        '/dns4/seed3.pos.nimiq-testnet.com/tcp/8443/wss',
-        '/dns4/seed4.pos.nimiq-testnet.com/tcp/8443/wss',
+        '/dns4/seed1.bridge.nimiq-testnet.com/tcp/8443/wss',
+        '/dns4/seed2.bridge.nimiq-testnet.com/tcp/8443/wss',
+        '/dns4/seed3.bridge.nimiq-testnet.com/tcp/8443/wss',
+        '/dns4/seed4.bridge.nimiq-testnet.com/tcp/8443/wss',
     ],
     privilegedOrigins: [
-        'https://safe.nimiq-testnet.com',
-        'https://wallet.nimiq-testnet.com',
-        'https://hub.nimiq-testnet.com', // For testing with the deployed demos.html page
-        'https://www.nimiq-testnet.com', // To allow gift cards app to request returnLink for Cashlinks
-        'https://nimiq-testnet.com', // To allow gift cards app to request returnLink for Cashlinks
+        'https://wallet.bridge.nimiq-testnet.com',
+        'https://hub.bridge.nimiq-testnet.com', // For testing with the deployed demos.html page
     ],
-    redirectTarget: 'https://wallet.nimiq-testnet.com',
-    reportToSentry: true,
+    redirectTarget: 'https://wallet.bridge.nimiq-testnet.com',
+    reportToSentry: false,
     checkoutWithoutNimOrigins: [
         'https://checkout-service-staging-0.web.app',
     ],
 
-    enableBitcoin: true,
+    enableBitcoin: false,
     bitcoinNetwork: BTC_NETWORK_TEST,
     bitcoinAddressType: NATIVE_SEGWIT,
 

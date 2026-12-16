@@ -24,7 +24,7 @@ export const ACCOUNT_MAX_ALLOWED_ADDRESS_GAP = 20;
 export const LEGACY_GROUPING_ACCOUNT_ID = 'LEGACY';
 
 // Networks
-type NetworkType = 'test' | 'main' | 'dev';
+export type NetworkType = 'test' | 'main' | 'dev';
 export const NETWORK_TEST: NetworkType = 'test';
 export const NETWORK_MAIN: NetworkType = 'main';
 export const NETWORK_DEV: NetworkType = 'dev';

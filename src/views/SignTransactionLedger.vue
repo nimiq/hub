@@ -157,6 +157,7 @@ import Cashlink from '../lib/Cashlink';
 import { CashlinkStore } from '../lib/CashlinkStore';
 import { createCurrencyHandlerForCashlink } from '../lib/CashlinkCurrencyHandler';
 import CheckoutServerApi from '../lib/CheckoutServerApi';
+import { getNimiqNetwork } from '../lib/NimiqNetwork';
 
 // Placeholder validity start height for the transactions the Hub creates itself, i.e. for checkout and cashlink
 // requests, the actual height of which is only fetched from the network when the transactions are to be signed, see
@@ -483,7 +484,7 @@ export default class SignTransactionLedger extends Vue {
                     fee: transaction.fee,
                     validityStartHeight, // the resolved height for Hub created transactions, never the placeholder
                     flags: transaction.flags,
-                    network: Config.network as LedgerApiNetwork, // enforce configured network
+                    network: getNimiqNetwork() as LedgerApiNetwork, // enforce configured network
                 };
 
                 try {

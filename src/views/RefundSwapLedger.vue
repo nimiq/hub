@@ -51,6 +51,7 @@ import { BTC_NETWORK_TEST } from '../lib/bitcoin/BitcoinConstants';
 import { decodeBtcScript } from '../lib/bitcoin/BitcoinHtlcUtils';
 import LedgerSwapProxy, { LedgerSwapProxyMarker } from '../lib/LedgerSwapProxy';
 import { ERROR_CANCELED } from '../lib/Constants';
+import { getNimiqNetwork } from '../lib/NimiqNetwork';
 import { BitcoinTransactionInputType } from '@nimiq/keyguard-client';
 
 // Import only types to avoid bundling of KeyguardClient in Ledger request if not required.
@@ -124,7 +125,7 @@ export default class RefundSwapLedger extends RefundSwap {
                         fee: BigInt(fee),
                         validityStartHeight,
                         // extraData: data, // data is the swap proxy marker which we don't want for redeeming from htlc
-                        network: Config.network as LedgerApiNetwork,
+                        network: getNimiqNetwork() as LedgerApiNetwork,
                         ...swapProxy.getRefundInfo(sender),
                     });
                 } else if (sender.equals(swapProxy.address)) {
