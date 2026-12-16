@@ -14,6 +14,7 @@ export default {
     genesisDate: new Date('2026-12-15T22:04:43Z'),
     seedNodes: [
         '/dns4/seed1.bridge.nimiq-devnet.com/tcp/8443/wss',
+        '/dns4/seed2.bridge.nimiq-devnet.com/tcp/8443/wss',
     ],
     privilegedOrigins: [
         'https://wallet.bridge.nimiq-devnet.com',
