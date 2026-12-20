@@ -112,8 +112,9 @@ export default class ErrorHandler extends Vue {
         if ('walletId' in this.request) {
             // The walletId is already in the Hub request
             return WalletStore.Instance.get(this.request.walletId);
-        } else if ('sender' in this.request || 'signer' in this.request) {
-            // Hub request was SignTransaction/Checkout/SignMessage.
+        } else if ((this.request as ParsedSignTransactionRequest).sender
+            || (this.request as ParsedSignMessageRequest).signer) {
+            // Hub request was SignTransaction/SignMessage.
             // The wallet can be found by the (optional) sender/signer address in the Hub request
             const messageSigner = (this.request as ParsedSignMessageRequest).signer;
             const transactionSender = (this.request as ParsedSignTransactionRequest).sender;
@@ -122,8 +123,11 @@ export default class ErrorHandler extends Vue {
                 : transactionSender.address);
             return this.findWalletByAddress(address.toUserFriendlyAddress(), true);
         } else if (this.request.kind === RequestType.CHECKOUT
-            || this.request.kind === RequestType.SIGN_MESSAGE) {
-            // The keyId of the selected address is in the keyguardRequest
+            || this.request.kind === RequestType.SIGN_MESSAGE
+            || this.request.kind === RequestType.CREATE_CASHLINK
+            || this.request.kind === RequestType.CONNECT_ACCOUNT
+            || this.request.kind === RequestType.SIGN_STAKING) {
+            // The keyId of the user-selected or pre-set address or account is in the keyguardRequest
             return this.findWalletByKeyId((this.keyguardRequest as KeyguardClient.SignMessageRequest).keyId);
         } else if ('request' in this.request) {
             return this.findWalletByPolygonAddress(this.request.request.from);

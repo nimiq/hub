@@ -4,7 +4,7 @@
 import { Component, Vue } from 'vue-property-decorator';
 import { ParsedSignStakingRequest } from '../lib/RequestTypes';
 import KeyguardClient from '@nimiq/keyguard-client';
-import { Static } from '../lib/StaticStore';
+import staticStore, { Static } from '../lib/StaticStore';
 import { WalletInfo } from '../lib/WalletInfo';
 import { Getter } from 'vuex-class';
 
@@ -63,6 +63,9 @@ export default class SignStaking extends Vue {
             transaction: this.request.transactions
                 .map((plainTransaction) => Nimiq.Transaction.fromPlain(plainTransaction).serialize()),
         };
+
+        // For the ErrorHandler to find the wallet if the Keyguard does not find the key
+        staticStore.keyguardRequest = request;
 
         const client = this.$rpc.createKeyguardClient(true);
         client.signStaking(request);
