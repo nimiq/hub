@@ -26,7 +26,7 @@ variables:
 
 build:
   stage: build
-  image: node:16
+  image: node:24
   artifacts:
     paths:
       - dist/
@@ -44,7 +44,7 @@ build:
 
 test:
   stage: test
-  image: node:16
+  image: node:24
   cache:
     key: node-cache
     paths:

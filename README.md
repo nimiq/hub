@@ -29,6 +29,9 @@ To get started with working on the source code, pull the code and install the de
 
 ### Setup
 
+The Hub requires Node `^20.19.0 || ^22.13.0 || ^24.0.0 || ^25.0.0`, as specified via `engines` in `package.json` and
+checked by yarn on install. The recommended version is specified in `.nvmrc`, such that you can use it via `nvm use`.
+
 ```bash
 git clone https://github.com/nimiq/hub.git
 cd hub
